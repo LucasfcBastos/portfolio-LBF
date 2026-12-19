@@ -6,12 +6,14 @@ import FormWhats from "../components/form/formWhats"
 import Footer from "../components/footer"
 import CardCertificate from "../components/cards/cards_view_certificate"
 import CardProject from "../components/cards/cards_view_project"
+import CardArticle from "../components/cards/cards_view_article"
 
 import img from "../assets/img/file.png";
 
 import FeaturedProject from '../data/FeaturedProject'
 import ProjetosPessoal from '../data/ProjectPessoal'
 import CertificateList from "../data/CertificateList";
+import ArticleList from "../data/ArticleList";
 import CategoriasTech from '../data/CategoryTech'
 import OtherProjects from '../data/OtherProjects'
 
@@ -19,7 +21,7 @@ import "../styles/nav.css"
 import "../styles/main.css"
 import "../styles/btn.css"
 
-const menuItems = ["Sobre", "Projeto", "Certificado", "Arte", "Contato"];
+const menuItems = ["Sobre", "Projeto", "Artigos", "Certificado", "Arte", "Contato"];
 
 function LandingPage() {
 
@@ -121,6 +123,7 @@ function LandingPage() {
 
                 {selected === "Projeto" && (
                     <div id="projeto">
+                        {/*
                         <h2>Projetos Destaque</h2>
                         {[...FeaturedProject].map((projeto) => (
                             <CardProject
@@ -137,6 +140,7 @@ function LandingPage() {
                                 ]}
                             />
                         ))}
+                        */}
                         <h2>Projetos Pessoais</h2>
                         {[...ProjetosPessoal].reverse().map((projeto) => (
                             <CardProject
@@ -151,6 +155,20 @@ function LandingPage() {
                                     { kind: "sector", label: projeto.info?.sector },
                                     { kind: "sdg", label: projeto.info?.sdg ? `ODS ${projeto.info.sdg}` : null },
                                 ]}
+                            />
+                        ))}
+                    </div>
+                )}
+
+                {selected === "Artigos" && (
+                    <div id="artigos">
+                        {[...ArticleList].reverse().map((artigo) => (
+                            <CardArticle
+                                key={artigo.id}
+                                url={artigo.url}
+                                img={artigo.img}
+                                title={artigo.title}
+                                local={artigo.local}
                             />
                         ))}
                     </div>

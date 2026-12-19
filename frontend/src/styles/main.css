@@ -16,6 +16,7 @@ main div#sobre .card.certif {
 }
 
 main div#projeto,
+main div#artigos,
 main div#certificado,
 main div#arte {
     display: grid;
@@ -61,7 +62,8 @@ main#view section#saiba-mais div.list-saiba {
 
 @media (max-width: 1200px) {
     main div#projeto,
-    main div#certificado,
+    main div#artigos,
+main div#certificado,
     main div#arte {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -79,7 +81,8 @@ main#view section#saiba-mais div.list-saiba {
     }
 
     main div#projeto,
-    main div#certificado,
+    main div#artigos,
+main div#certificado,
     main div#arte {
         grid-template-columns: repeat(1, minmax(0, 1fr));
         padding: 1.5em;
@@ -104,7 +107,8 @@ main#view section#saiba-mais div.list-saiba {
     }
 
     main div#projeto,
-    main div#certificado,
+    main div#artigos,
+main div#certificado,
     main div#arte {
         padding: 1em;
         gap: 1em;
