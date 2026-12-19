@@ -9,13 +9,15 @@
     text-align: center;
     justify-content: center;
     gap: 1em;
+    padding: 3em 1.5em;
+    box-sizing: border-box;
     color: #fff;
 }
 
 .photo::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -12px;
     background:
         linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
         var(--bg-image);
@@ -28,4 +30,20 @@
 .photo img {
     width: 12.5em;
     border-radius: 100%;
+}
+
+.photo h1 {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+    .photo {
+        min-height: auto;
+        padding: 2em 1em;
+    }
+
+    .photo-author {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }

@@ -64,6 +64,32 @@
     letter-spacing: 0.01em;
 }
 
+.card.redi .text .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375em;
+}
+
+.card.redi .text .type.classification {
+    background-color: #ede9fe;
+    color: #6d28d9;
+}
+
+.card.redi .text .type.main_tech {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.card.redi .text .type.sector {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.card.redi .text .type.sdg {
+    background-color: #fce7f3;
+    color: #be185d;
+}
+
 /* --- Card de perfil (sticky) --- */
 
 .card.me {

@@ -49,21 +49,102 @@ p.poem-text {
     white-space: pre-line;
 }
 
+.info-project {
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+}
+
+.info-project img#tela {
+    object-fit: cover;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Card de detalhes do projeto (ViewProject) --- */
+
+.info-project .card.project-details {
+    align-content: center;
+    padding: 1.75em;
+    gap: 1.25em;
+    text-align: left;
+    color: var(--color-text-primary);
+}
+
+.info-project .card.project-details > img {
+    width: 5em;
+    height: 5em;
+    object-fit: contain;
+    border-radius: var(--radius-md, 12px);
+}
+
+.project-details .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.375em;
+}
+
+.project-details .type {
+    background-color: var(--color-badge-bg, #dbeafe);
+    color: var(--color-badge-text, #1d4ed8);
+    padding: 0.3em 0.875em;
+    border-radius: var(--radius-full, 9999px);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.project-details .type.classification {
+    background-color: #ede9fe;
+    color: #6d28d9;
+}
+
+.project-details dl {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    gap: 0.75em;
+}
+
+.project-details dl > div {
+    padding-top: 0.75em;
+    border-top: 1px solid var(--color-border, rgb(200, 203, 210));
+}
+
+.project-details dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary, #4a4a6a);
+    margin-bottom: 0.25em;
+}
+
+.project-details dd {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
 @media (max-width: 768px) {
     .info-project {
         flex-direction: column;
-        padding: 0em;
-        width: 85%;
+        padding: 0;
+        width: 100%;
+        gap: 1.25em;
     }
 
+    .info-project img#tela,
+    .info-project video#tela,
     .info-project .card.description {
-        width: 90.5%;
-        height: auto;
+        width: 100%;
+        min-width: 0;
     }
 
-    .info-project img#tela {
-        min-width: 100%;
-        height: auto;
-        border-radius: 0px;
+    .info-project .card.project-details {
+        padding: 1.25em;
+    }
+
+    main#view {
+        text-align: left;
     }
 }

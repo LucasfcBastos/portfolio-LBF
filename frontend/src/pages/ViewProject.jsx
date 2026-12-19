@@ -6,6 +6,7 @@ import CardSaiba from "../components/cards/cards_saiba"
 
 import img from "../assets/img/file.png";
 
+import FeaturedProject from '../data/FeaturedProject'
 import ProjetosPessoal from '../data/ProjectPessoal'
 
 import "../styles/nav.css"
@@ -24,7 +25,7 @@ function ViewProject() {
     const { id } = useParams();
     const navigate = useNavigate();
 
-    const project = ProjetosPessoal.find((item) => item.id === id);
+    const project = ProjetosPessoal.find((item) => item.id === id) || FeaturedProject.find((item) => item.id === id);
 
     if (!project) {
         return (
@@ -55,11 +56,28 @@ function ViewProject() {
                 </div>
                 <div className="info-project">
                     <img src={project.image} id="tela" alt={`Tela principal do projeto ${project.name}`} />
-                    <div className="card description">
+                    <div className="card description project-details">
                         <img src={project.info.logo_url} alt={`Logo do projeto ${project.name}`} />
-                        <h2>Tecnologia Principal: {project.info.main_tech}</h2>
-                        <p>Setor: {project.info.sector}</p>
-                        <p>Principal ODS: {project.info.sdg}</p>
+                        <div className="project-tags">
+                            {project.type && <span className="type">{project.type}</span>}
+                            {project.classification && <span className="type classification">{project.classification}</span>}
+                        </div>
+                        <dl>
+                            <div>
+                                <dt>Tecnologia principal</dt>
+                                <dd>{project.info.main_tech}</dd>
+                            </div>
+                            <div>
+                                <dt>Setor</dt>
+                                <dd>{project.info.sector}</dd>
+                            </div>
+                            {project.info.sdg && (
+                                <div>
+                                    <dt>Principal ODS</dt>
+                                    <dd>ODS {project.info.sdg}</dd>
+                                </div>
+                            )}
+                        </dl>
                     </div>
                 </div>
             </div>

@@ -9,6 +9,7 @@ import CardProject from "../components/cards/cards_view_project"
 
 import img from "../assets/img/file.png";
 
+import FeaturedProject from '../data/FeaturedProject'
 import ProjetosPessoal from '../data/ProjectPessoal'
 import CertificateList from "../data/CertificateList";
 import CategoriasTech from '../data/CategoryTech'
@@ -78,13 +79,13 @@ function LandingPage() {
                         </div>
                         <div className="card description">
                             <h2>Resumo profissional</h2>
-                            <p>Estudante de Engenharia de Software (7º período) com experiência prática em desenvolvimento full stack, atuando em projetos acadêmicos e autorais nas áreas de gestão, automação e agronegócio. Possuo experiência com React, Node.js, Python, PostgreSQL e Supabase, participando de etapas como levantamento de requisitos, prototipação, desenvolvimento frontend/backend, testes e documentação. Tenho perfil analítico, aprendizado rápido e facilidade para transformar problemas reais em soluções digitais.</p>
+                            <p>Estudante de Engenharia de Software com experiência prática em desenvolvimento full stack, atuando em projetos acadêmicos e autorais nas áreas de gestão, automação e agronegócio. Possuo experiência com React, Node.js, Python, PostgreSQL e Supabase, participando de etapas como levantamento de requisitos, prototipação, desenvolvimento frontend/backend, testes e documentação. Tenho perfil analítico, aprendizado rápido e facilidade para transformar problemas reais em soluções digitais.</p>
 
                             <h2>Formação acadêmica</h2>
                             <CardCertificate
                                 img="https://raw.githubusercontent.com/LucasfcBastos/custom_icons/main/version01/unievangelica.svg"
                                 title="Bacharelado em Engenharia de Software — UniEVANGÉLICA"
-                                local="2023 – 2026 (previsão)"
+                                local="2023 – 2026"
                             />
 
                             <h2>Tecnologias</h2>
@@ -120,14 +121,36 @@ function LandingPage() {
 
                 {selected === "Projeto" && (
                     <div id="projeto">
-                        <h2>Projetos Pessoais</h2>
-                        {ProjetosPessoal.map((projeto) => (
+                        <h2>Projetos Destaque</h2>
+                        {[...FeaturedProject].map((projeto) => (
                             <CardProject
                                 key={projeto.id}
                                 url={`/view/project/${projeto.id}`}
                                 img={projeto.image}
                                 title={projeto.name}
-                                type={projeto.type}
+                                tags={[
+                                    { kind: "type", label: projeto.type },
+                                    { kind: "classification", label: projeto.classification },
+                                    { kind: "main_tech", label: projeto.info?.main_tech },
+                                    { kind: "sector", label: projeto.info?.sector },
+                                    { kind: "sdg", label: projeto.info?.sdg ? `ODS ${projeto.info.sdg}` : null },
+                                ]}
+                            />
+                        ))}
+                        <h2>Projetos Pessoais</h2>
+                        {[...ProjetosPessoal].reverse().map((projeto) => (
+                            <CardProject
+                                key={projeto.id}
+                                url={`/view/project/${projeto.id}`}
+                                img={projeto.image}
+                                title={projeto.name}
+                                tags={[
+                                    { kind: "type", label: projeto.type },
+                                    { kind: "classification", label: projeto.classification },
+                                    { kind: "main_tech", label: projeto.info?.main_tech },
+                                    { kind: "sector", label: projeto.info?.sector },
+                                    { kind: "sdg", label: projeto.info?.sdg ? `ODS ${projeto.info.sdg}` : null },
+                                ]}
                             />
                         ))}
                     </div>
@@ -135,7 +158,7 @@ function LandingPage() {
 
                 {selected === "Certificado" && (
                     <div id="certificado">
-                        {CertificateList.map((cert, i) => (
+                        {[...CertificateList].reverse().map((cert, i) => (
                             <CardCertificate
                                 key={`cert-${i}`}
                                 img={cert.url}

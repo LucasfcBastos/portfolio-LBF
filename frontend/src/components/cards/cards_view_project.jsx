@@ -4,7 +4,9 @@ import ImgUser from "../../assets/img/file.png";
 
 import "../../styles/cards.css"
 
-function CardProject({ url, img, title, type }) {
+function CardProject({ url, img, title, type, tags }) {
+
+    const tagList = (tags ?? [{ kind: "type", label: type }]).filter((tag) => tag.label);
 
     const navigate = useNavigate();
 
@@ -31,7 +33,13 @@ function CardProject({ url, img, title, type }) {
                     <img src={ImgUser} alt="Lucas Bastos Franco" />
                     <p>Lucas Bastos Franco</p>
                 </div>
-                <div className="type">{type}</div>
+                <div className="tags">
+                    {tagList.map((tag) => (
+                        <span key={tag.kind} className={`type ${tag.kind}`}>
+                            {tag.label}
+                        </span>
+                    ))}
+                </div>
             </div>
         </div>
     );
